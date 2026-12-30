@@ -2,13 +2,26 @@
 #SingleInstance Force
 #Include IMECheck.ahk   ; IMECheckHangul()
 
-#HotIf WinActive("ahk_exe Code.exe") || WinActive("ahk_exe Obsidian.exe") || WinActive("ahk_exe devenv.exe") || WinActive("ahk_exe OpenConsole.exe") || WinActive("ahk_exe WindowsTerminal.exe") || WinActive("ahk_exe stm32cubeide.exe") || WinActive("ahk_exe alacritty.exe")
-; Code.exe = Visual Studio Code
-; Obsidian.exe = Obsidian (vim editor key setting)
-; devenv.exe = Visual Studio
-; OpenConsole.exe, WindowsTerminal.exe = Windows Terminal
-; stm32cubeide.exe = STM32CubeIDE
-; alacritty.exe = Alacritty
+; VimApps: <esc>, <ctrl-[> 입력시 영문으로 전환할 프로그램
+GroupAdd "VimApps", "ahk_exe Code.exe"              ; Visual Studio Code
+GroupAdd "VimApps", "ahk_exe Obsidian.exe"          ; Obsidian (vim editor key setting)
+GroupAdd "VimApps", "ahk_exe devenv.exe"            ; Visual Studio
+GroupAdd "VimApps", "ahk_exe OpenConsole.exe"       ; Windows Terminal
+GroupAdd "VimApps", "ahk_exe WindowsTerminal.exe"   ; Windows Terminal
+GroupAdd "VimApps", "ahk_exe stm32cubeide.exe"      ; STM32CubeIDE
+GroupAdd "VimApps", "ahk_exe alacritty.exe"         ; Alacritty
+GroupAdd "VimApps", "ahk_exe rscode.exe"            ; RSCode
+
+; BackslashApps: <\> 입력시 영문으로 전환할 프로그램 (Obsidian은 제외)
+GroupAdd "BackslashApps", "ahk_exe Code.exe"
+GroupAdd "BackslashApps", "ahk_exe devenv.exe"
+GroupAdd "BackslashApps", "ahk_exe OpenConsole.exe"
+GroupAdd "BackslashApps", "ahk_exe WindowsTerminal.exe"
+GroupAdd "BackslashApps", "ahk_exe stm32cubeide.exe"
+GroupAdd "BackslashApps", "ahk_exe alacritty.exe"
+GroupAdd "BackslashApps", "ahk_exe rscode.exe"
+
+#HotIf WinActive("ahk_group VimApps")
 $Esc::
 {
     if(IMECheckHangul()){
@@ -27,15 +40,6 @@ $^[::
 	return
 }
 
-$\::
-{
-	if(IMECheckHangul()){
-		Send "{VK15}"
-	}
-	Send "\"
-	return
-}
-
 ; change IME state to English mode on <"> key input
 ;$+'::
 ;{
@@ -47,25 +51,35 @@ $\::
 ;}
 
 ; arrowkeys -> Alt + j k l ;
-!h::
+;!h::
+;{
+;	Send "{Left}"
+;	Return
+;}
+;!j::
+;{
+;	Send "{Down}"
+;	Return
+;}
+;!k::
+;{
+;	Send "{Up}"
+;	Return
+;}
+;!l::
+;{
+;	Send "{Right}"
+;	Return
+;}
+
+#HotIf WinActive("ahk_group BackslashApps")
+$\::
 {
-	Send "{Left}"
-	Return
-}
-!j::
-{
-	Send "{Down}"
-	Return
-}
-!k::
-{
-	Send "{Up}"
-	Return
-}
-!l::
-{
-	Send "{Right}"
-	Return
+	if(IMECheckHangul()){
+		Send "{VK15}"
+	}
+	Send "\"
+	return
 }
 #HotIf
 

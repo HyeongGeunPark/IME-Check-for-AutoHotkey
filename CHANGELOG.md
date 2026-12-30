@@ -1,5 +1,15 @@
 # Changelog / 변경 내역
 
+## 2026-12-30
+코드 / Code
+
+- example_vim.ahk에서 <esc> 키 입력시 현재 포커스가 어떤 응용프로그램에 있는지 감지하는 부분에 "rscode.exe"를 추가로 감지하도록 함
+- AutoHotKey 2.0.36으로 바이너리를 재컴파일함
+- `example_vim.ahk`의 대상 프로그램 확인을 `||`로 이은 `WinActive` 대신 창 그룹(`GroupAdd`)으로 처리한다.
+- `\` 키의 영문 전환 대상을 별도 그룹(`BackslashApps`)으로 나누고 Obsidian을 뺐다.
+- `Alt` + `h`/`j`/`k`/`l` 방향키 매핑을 주석 처리했다.
+
+
 ## 2026-12-16
 
 코드 / Code
